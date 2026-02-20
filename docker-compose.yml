@@ -29,4 +29,4 @@ services:
     build: .
     volumes:
       - .:/app
-    command: bundle exec rubocop
+    command: rubocop
