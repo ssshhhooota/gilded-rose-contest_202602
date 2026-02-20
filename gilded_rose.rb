@@ -15,26 +15,24 @@ class GildedRose
   def update_item(item)
     return if item.name == 'Sulfuras, Hand of Ragnaros'
 
+    item.sell_in -= 1
     case item.name
     when 'Aged Brie' then update_aged_brie(item)
     when 'Backstage passes to a TAFKAL80ETC concert' then update_backstage_pass(item)
     else update_normal(item)
     end
+    item.quality = item.quality.clamp(0, 50)
   end
 
   def update_aged_brie(item)
-    item.sell_in -= 1
-    item.quality += item.sell_in.negative? ? 2 : 1
-    item.quality = [item.quality, 50].min
+    item.quality += degradation_rate(item)
   end
 
   def update_backstage_pass(item)
-    item.sell_in -= 1
     if item.sell_in.negative?
       item.quality = 0
     else
       item.quality += backstage_increase(item.sell_in)
-      item.quality = [item.quality, 50].min
     end
   end
 
@@ -46,9 +44,11 @@ class GildedRose
   end
 
   def update_normal(item)
-    item.sell_in -= 1
-    item.quality -= item.sell_in.negative? ? 2 : 1
-    item.quality = [item.quality, 0].max
+    item.quality -= degradation_rate(item)
+  end
+
+  def degradation_rate(item)
+    item.sell_in.negative? ? 2 : 1
   end
 end
 
