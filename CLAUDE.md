@@ -74,6 +74,10 @@ bundle exec rubocop            # lint
 - テストカバレッジ: 100%
 - テストケース数: ≥20
 
+## コミット後の自動アクション
+
+gitコミットを作成した後、必ず `docker compose run --rm score` を実行してスコアを確認すること。
+
 ## リファクタリング戦略
 
 1. テストを先に書いてから（`gilded_rose_spec.rb`）リファクタリングする
